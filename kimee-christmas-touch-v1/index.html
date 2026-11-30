@@ -1,21 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#020611">
-<title>Kimee Christmas 🎄</title>
-<link rel="stylesheet" href="./style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c18">
+<title>Merry Christmas, Kimee</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050811;color:#fff;font-family:system-ui,-apple-system,sans-serif}body{height:100dvh}#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#19233a 0%,#0b1223 38%,#050711 80%)}canvas{width:100%;height:100%;display:block;touch-action:none;outline:none}header{position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 3px 22px #000}header .small{font-size:9px;letter-spacing:.28em;color:#e5cba0}h1{font:normal clamp(30px,7vw,50px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:9px 0 6px;color:#fff2d8}header p{font-size:12px;letter-spacing:.17em;margin:0;color:#f3cbd6}.footer{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 14px);left:0;right:0;display:grid;justify-items:center;gap:9px;pointer-events:none}.hint{font-size:11px;color:#d8c9b7;text-align:center;padding:0 10px;letter-spacing:.02em;text-shadow:0 2px 4px #000}.controls{display:flex;gap:7px;pointer-events:auto;max-width:96vw}button{font:500 12px system-ui;cursor:pointer;color:#fff0dc;border:1px solid #d5b98542;background:#111a29bf;border-radius:30px;padding:11px 16px;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible{outline:2px solid #ffd0e5}button:active{background:#3b2c3d}#musicBtn{min-width:93px}#card{position:absolute;display:block;left:0;top:0;width:42px;height:54px;min-height:0;padding:3px;border:1px solid #ffdf9a;border-radius:3px;background:#fff1da;box-shadow:0 0 15px #ffc9789c,0 3px 6px #0008;transform:translate(-50%,-50%);z-index:2;overflow:visible}#card:before{content:'';position:absolute;bottom:100%;left:50%;height:12px;width:1px;background:#f3d59e;box-shadow:0 0 4px #ffd98c}#card img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px}#card .fallback{height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#403b54,#1b2438);font-size:20px;color:#ffceea}#card[hidden],#card img[hidden],#card .fallback[hidden]{display:none}#overlay{position:fixed;inset:0;z-index:5;background:#050711ed;backdrop-filter:blur(12px);display:grid;place-items:center;padding:24px;touch-action:manipulation}#overlay[hidden]{display:none}.memory{text-align:center;max-width:100%;animation:appear .28s ease-out}.memory img{display:block;max-width:88vw;max-height:68dvh;object-fit:contain;margin:auto;border:5px solid #fff1da;border-radius:8px;box-shadow:0 0 45px #ffc97842}.memory img[hidden]{display:none}.memory .missing{border:1px solid #ffd6ad55;border-radius:12px;background:#182032;padding:40px 20px;color:#ffdfb8;max-width:320px}.memory .missing[hidden]{display:none}.memory p{font:italic 19px Georgia,serif;color:#ffe1cf}#close{position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top));width:44px;padding:0;font-size:19px}@keyframes appear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}@media(max-width:390px){button{padding:9px 12px}.controls{gap:5px}#musicBtn{min-width:83px}}@media(max-height:480px){header{top:5px}h1{font-size:25px;margin:4px}header .small{display:none}.footer{bottom:5px;gap:3px}.hint{font-size:10px}}
+</style>
 </head>
 <body>
-<div id="scene"></div>
-<header id="title"><div class="eyebrow">A LITTLE CHRISTMAS FOR YOU</div><h1>Merry Christmas 🎄</h1><p>For Kimee</p></header>
-<div id="hint"><span>☝️ Drag</span><span>🤏 Pinch</span><span>✨ Tap magic</span><span>📷 Tap photo</span></div>
-<div id="controls">
-<button id="treeBtn">🎄 Tree</button><button id="magicBtn">✨ Magic</button><button id="photoBtn">📷 Photo</button><button id="musicBtn">🎵 Music</button>
-</div>
-<div id="photoOverlay"><button id="closePhoto">✕</button><img id="largePhoto" alt="Christmas memory"><div id="photoCaption">A little Christmas memory ✨</div></div>
-<audio id="music" loop preload="none"><source src="./assets/christmas.mp3" type="audio/mpeg"></audio>
-<script type="module" src="./app.js"></script>
+<main id="stage">
+<canvas id="tree" aria-label="Interactive Christmas tree. Tap for magic, drag to rotate, pinch to zoom."></canvas>
+<header><div class="small">A LITTLE CHRISTMAS FOR YOU</div><h1>Merry Christmas</h1><p>FOR KIMEE</p></header>
+<button id="card" type="button" aria-label="Open the photo ornament"><img id="thumb" alt="Christmas memory" hidden><span class="fallback" id="thumbFallback">♡</span></button>
+<div class="footer"><div class="hint" id="hint">Touch the tree to begin ✨</div><div class="controls"><button id="treeBtn">🎄 Tree</button><button id="magicBtn">✨ Magic</button><button id="photoBtn">📷 Photo</button><button id="musicBtn" aria-pressed="false">♫ Music</button></div></div>
+</main>
+<div id="overlay" role="dialog" aria-modal="true" aria-label="Christmas memory" hidden><button id="close" aria-label="Close photo">×</button><div class="memory"><img id="largePhoto" alt="Christmas memory" hidden><div id="missing" class="missing">A little memory is waiting here.<br><small>Add assets/photo.jpg</small></div><p>A little Christmas memory ♡</p></div></div>
+<audio id="music" src="./assets/christmas.mp3" preload="none" loop></audio>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('tree'),ctx=canvas.getContext('2d',{alpha:true}),card=$('card'),audio=$('music'),musicBtn=$('musicBtn'),hint=$('hint');
+const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
+let W,H,dpr,unit,cx,cy,zoom=1,angle=.25,tilt=0,spread=0,spreadTarget=0,started=false,flash=0,last=0,idleAt=0,raf=0;
+let seed=17725;function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const range=(a,b)=>a+(b-a)*rnd();
+const count=matchMedia('(pointer:coarse)').matches?8500:11500;
+const points=[],snow=[],ornaments=[],gifts=[];
+// World coordinates: a layered conifer with a broad base and warm, dense lights.
+for(let i=0;i<count;i++){
+ const t=1-Math.pow(1-rnd(),.57), y=-3.12+t*6.24, a=rnd()*Math.PI*2;
+ const tier=.79+.21*Math.pow(1-((t*7.4)%1),.6),max=(1-t)*2.35*tier+.035;
+ const r=max*(.42+.58*Math.pow(rnd(),.37));
+ const ea=range(0,Math.PI*2),er=range(.8,4.8),ey=range(-3.8,4.1);
+ const palette=rnd(), size=range(.0065,.0155)*(rnd()<.028?1.45:1);
+ points.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,ex:Math.cos(ea)*er,ey,ez:Math.sin(ea)*er,s:size,c:palette<.45?0:palette<.86?1:2,phase:range(0,6.28),speed:range(.5,1.7)});
+}
+// Spiral strands of fairy lights.
+for(let i=0;i<560;i++){let t=i/559,a=t*Math.PI*2*7.6,r=(1-t)*2.24+.08,y=-3.02+t*6.1;points.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,ex:range(-4.8,4.8),ey:range(-3.8,4.1),ez:range(-4.8,4.8),s:range(.010,.018),c:0,phase:range(0,6.28),speed:1});}
+for(let i=0;i<65;i++){let t=range(.065,.88),a=range(0,6.283),r=(1-t)*2.23;ornaments.push({x:Math.cos(a)*r,y:-3.12+t*6.24,z:Math.sin(a)*r,s:range(.041,.079),c:['#b73b47','#cfa352','#256b4c','#c38197'][i%4],a:range(0,6.28)});}
+for(let i=0;i<10;i++){let a=range(0,6.28),r=range(1.4,2.35);gifts.push({x:Math.cos(a)*r,y:-3.28,z:Math.sin(a)*r,s:range(.17,.34),c:['#a73543','#c59b55','#285843'][i%3]});}
+for(let i=0;i<165;i++)snow.push({x:rnd(),y:rnd(),r:range(.45,2),v:range(.011,.046),p:range(0,6.28)});
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const top=H<480?70:112,bottom=H<480?60:100;unit=Math.min((H-top-bottom)/8.35,W/6.6);unit=Math.max(12,unit);cx=W/2;cy=(top+H-bottom)/2+unit*.18;}
+addEventListener('resize',resize);resize();
+const sprites=['#fff0be','#ffd27b','#f4a94d'].map(c=>{let a=document.createElement('canvas');a.width=a.height=64;let g=a.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff9e3');r.addColorStop(.24,c);r.addColorStop(.40,c+'cc');r.addColorStop(.65,c+'28');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,64,64);return a;});
+let ca=1,sa=0,ct=1,st=0;
+function project(x,y,z){let rx=x*ca+z*sa,rz=z*ca-x*sa,ry=y*ct-rz*st;rz=y*st+rz*ct;let f=9.8/(9.8-rz),s=unit*zoom*f;return {x:cx+rx*s,y:cy-ry*s,s,z:rz};}
+function ellipse(x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
+function heart(p,t){const r=unit*zoom*.43*(1+.055*Math.sin(t*2.4));ctx.save();ctx.translate(p.x,p.y);ctx.scale(r,r);ctx.shadowColor='#ff6da9';ctx.shadowBlur=24;let g=ctx.createLinearGradient(0,-.9,0,.9);g.addColorStop(0,'#fff0f8');g.addColorStop(.36,'#ff9bcb');g.addColorStop(1,'#f44c92');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,.82);ctx.bezierCurveTo(-1.48,-.22,-.91,-1.13,0,-.53);ctx.bezierCurveTo(.91,-1.13,1.48,-.22,0,.82);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ffe4f2';ctx.lineWidth=.035;ctx.stroke();ctx.restore();}
+function draw(t,dt){ctx.clearRect(0,0,W,H);ca=Math.cos(angle);sa=Math.sin(angle);ct=Math.cos(tilt);st=Math.sin(tilt);const base=project(0,-3.38,0),s=unit*zoom;
+ // Snowy ground and a warm pool of light beneath the tree.
+ ctx.save();ctx.translate(base.x,base.y);ctx.scale(1,.23);let g=ctx.createRadialGradient(0,0,0,0,0,s*3);g.addColorStop(0,'#eacb9060');g.addColorStop(.38,'#c5bca334');g.addColorStop(1,'#c5bca300');ctx.fillStyle=g;ctx.fillRect(-s*3,-s*3,s*6,s*6);ctx.restore();
+ ctx.fillStyle='#dce8ff';for(const n of snow){n.y+=n.v*dt;if(n.y>1.03)n.y=-.03;let x=(n.x+.012*Math.sin(t*.4+n.p))*W;ctx.globalAlpha=.24+.45*(n.r/2);ctx.beginPath();ctx.arc(x,n.y*H,n.r,0,6.283);ctx.fill();}ctx.globalAlpha=1;
+ for(const g of gifts){let p=project(g.x,g.y,g.z),a=p.s*g.s;ctx.fillStyle=g.c;ctx.fillRect(p.x-a*.6,p.y-a,a*1.2,a);ctx.fillStyle='#eed18c';ctx.fillRect(p.x-a*.09,p.y-a,a*.18,a);ctx.fillRect(p.x-a*.65,p.y-a*.72,a*1.3,a*.12);}
+ // Soft evergreen branch silhouette behind the glitter, fades with magic.
+ if(spread<.95){ctx.globalAlpha=(1-spread)*.64;for(let i=0;i<7;i++){let t0=i/7,y0=-3.12+t0*6.24,r=(1-t0)*2.28;let a=project(0,y0+1.28,0),b=project(-r,y0,0),c=project(r,y0,0);let grad=ctx.createLinearGradient(a.x,a.y,a.x,b.y);grad.addColorStop(0,'#25483b00');grad.addColorStop(1,'#164638');ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(b.x*.35+a.x*.65,b.y-12,b.x,b.y);ctx.quadraticCurveTo(cx,b.y+unit*.2,c.x,c.y);ctx.quadraticCurveTo(a.x*.65+c.x*.35,c.y-12,a.x,a.y);ctx.fill();}ctx.globalAlpha=1;}
+ // Each light is a cached glow sprite. No external libraries or GPU requirements.
+ ctx.globalCompositeOperation='source-over';for(const o of points){let k=spread,p=project(o.x+(o.ex-o.x)*k,o.y+(o.ey-o.y)*k,o.z+(o.ez-o.z)*k);if(p.x<-15||p.x>W+15||p.y<-15||p.y>H+15)continue;let r=clamp(o.s*p.s,.48,1.65)*(1+.13*Math.sin(t*o.speed+o.phase));ctx.globalAlpha=clamp(.77+.16*Math.sin(t*o.speed+o.phase)+.045*p.z+flash*.10,.38,1);ctx.drawImage(sprites[o.c],p.x-r*1.65,p.y-r*1.65,r*3.3,r*3.3);}ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+ // Ornaments move with the branches rather than floating separately.
+ const sorted=ornaments.map(o=>({o,p:project(o.x*(1+spread*.7),o.y+spread*Math.sin(o.a),o.z*(1+spread*.7))})).sort((a,b)=>a.p.z-b.p.z);
+ for(const {o,p} of sorted){let r=Math.max(2.3,p.s*o.s);ctx.globalAlpha=p.z<-.3?.62:1;let g=ctx.createRadialGradient(p.x-r*.28,p.y-r*.35,0,p.x,p.y,r);g.addColorStop(0,'#fff3cb');g.addColorStop(.22,o.c);g.addColorStop(1,'#201620');ellipse(p.x,p.y,r,r,g);ctx.fillStyle='#e7c27e';ctx.fillRect(p.x-r*.28,p.y-r*1.12,r*.56,r*.32);}ctx.globalAlpha=1;
+ heart(project(0,3.58+spread*.24,0),t);
+ // Single small framed photo hanging from the front branch; keep it easy to tap.
+ const p=project(.45+spread*.65,.30+Math.sin(t*1.3)*.035,1.06+spread*.15);let ww=clamp(p.s*.43,30,54);card.style.width=ww+'px';card.style.height=ww*1.27+'px';card.style.left=p.x+'px';card.style.top=p.y+'px';card.style.transform=`translate(-50%,-50%) rotate(${Math.sin(t*1.1)*4}deg)`;
+}
+function frame(now){const dt=Math.min(.05,(now-last)/1000||.016);last=now;spread+=(spreadTarget-spread)*(1-Math.exp(-dt*4));flash*=Math.exp(-dt*1.7);if(!pointers.size&&now>idleAt&&!matchMedia('(prefers-reduced-motion: reduce)').matches)angle+=dt*.16;draw(now/1000,dt);raf=requestAnimationFrame(frame);}
+const pointers=new Map();let tapOK=false,downX=0,downY=0,prevDistance=0;
+function distance(){const [a,b]=[...pointers.values()];return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;}
+canvas.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){tapOK=true;downX=e.clientX;downY=e.clientY;}else{tapOK=false;prevDistance=distance();}});
+canvas.addEventListener('pointermove',e=>{const old=pointers.get(e.pointerId);if(!old)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){let d=distance();if(prevDistance>0&&d>0)zoom=clamp(zoom*d/prevDistance,.7,1.7);prevDistance=d;tapOK=false;}else{angle+=(e.clientX-old.x)*.008;tilt=clamp(tilt+(e.clientY-old.y)*.003,-.26,.26);if(Math.hypot(e.clientX-downX,e.clientY-downY)>8)tapOK=false;}});
+function finish(e,cancel){if(!pointers.has(e.pointerId))return;let tap=!cancel&&pointers.size===1&&tapOK&&Math.hypot(e.clientX-downX,e.clientY-downY)<=8;pointers.delete(e.pointerId);tapOK=false;prevDistance=distance();idleAt=performance.now()+1600;if(tap)magic();}
+canvas.addEventListener('pointerup',e=>finish(e,false));canvas.addEventListener('pointercancel',e=>finish(e,true));canvas.addEventListener('lostpointercapture',e=>finish(e,true));canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.7,1.7);},{passive:false});
+let fadeId=0,playSeq=0,autoAttempted=false,pending=false;
+function musicState(on){musicBtn.textContent=on?'Ⅱ Music':'♫ Music';musicBtn.setAttribute('aria-pressed',String(on));}
+async function playMusic(){if(!audio.paused||pending)return;let seq=++playSeq;pending=true;clearInterval(fadeId);audio.volume=.04;try{await audio.play();if(seq!==playSeq)return;musicState(true);let start=performance.now();fadeId=setInterval(()=>{if(seq!==playSeq||audio.paused){clearInterval(fadeId);return;}const elapsed=performance.now()-start;audio.volume=.04+.68*Math.min(1,elapsed/2300);if(elapsed>=2300)clearInterval(fadeId);},50);}catch(e){if(seq===playSeq){musicState(false);hint.textContent='Music unavailable — tap Music to retry';}}finally{if(seq===playSeq)pending=false;}}
+function autoMusic(){if(!autoAttempted){autoAttempted=true;playMusic();}}
+function magic(){autoMusic();started=true;flash=1;spreadTarget=1-spreadTarget;hint.textContent='Drag to rotate · Pinch to zoom · Tap for magic';}
+$('treeBtn').onclick=()=>{autoMusic();spreadTarget=0;flash=.8;};$('magicBtn').onclick=()=>{autoMusic();spreadTarget=1;flash=1;};musicBtn.onclick=()=>{autoAttempted=true;if(!audio.paused||pending){++playSeq;pending=false;clearInterval(fadeId);audio.pause();musicState(false);}else playMusic();};audio.addEventListener('error',()=>{musicState(false);});
+let hasPhoto=false;const img=new Image();img.onload=()=>{hasPhoto=true;$('thumb').src=img.src;$('thumb').hidden=false;$('thumbFallback').hidden=true;$('largePhoto').src=img.src;};img.onerror=()=>{hasPhoto=false;};img.src='./assets/photo.jpg';
+let lastFocus;function openPhoto(){lastFocus=document.activeElement;$('largePhoto').hidden=!hasPhoto;$('missing').hidden=hasPhoto;$('overlay').hidden=false;$('close').focus();}function closePhoto(){$('overlay').hidden=true;lastFocus?.focus();}
+card.onclick=openPhoto;$('photoBtn').onclick=openPhoto;$('close').onclick=closePhoto;$('overlay').onclick=e=>{if(e.target===$('overlay'))closePhoto();};$('largePhoto').onclick=closePhoto;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden)closePhoto();});
+// Pause rendering while hidden to avoid wasting mobile battery.
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf){last=0;raf=requestAnimationFrame(frame);}});raf=requestAnimationFrame(frame);
+</script>
 </body>
 </html>
