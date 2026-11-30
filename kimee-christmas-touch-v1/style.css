@@ -1,0 +1,12 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 20%,rgba(20,39,78,.72),transparent 34%),linear-gradient(180deg,#050914 0%,#020611 64%,#01040b 100%);color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:none;overscroll-behavior:none}
+body{min-height:100dvh} #scene{position:fixed;inset:0;touch-action:none} canvas{display:block;width:100%;height:100%;touch-action:none}
+#title{position:fixed;top:max(18px,env(safe-area-inset-top));left:0;right:0;z-index:10;text-align:center;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+#title .eyebrow{font-size:10px;letter-spacing:.22em;opacity:.52} #title h1{margin:7px 0 2px;font-size:clamp(24px,7vw,36px);font-weight:500} #title p{margin:0;font-size:13px;letter-spacing:.08em;opacity:.68}
+#hint{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;width:min(92vw,520px);display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;color:rgba(255,255,255,.52);font-size:11px;pointer-events:none;text-align:center}
+#controls{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(94vw,560px);display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#controls button{min-height:46px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:rgba(255,255,255,.92);background:rgba(8,15,31,.56);box-shadow:0 8px 30px rgba(0,0,0,.28);backdrop-filter:blur(14px);font-size:12px;font-weight:650}
+#controls button:active{transform:scale(.96);background:rgba(255,255,255,.12)}
+#photoOverlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px 20px 30px;background:rgba(0,3,10,.93);backdrop-filter:blur(16px)}
+#photoOverlay.open{display:flex} #largePhoto{max-width:min(88vw,520px);max-height:72dvh;object-fit:contain;border-radius:18px;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 90px rgba(0,0,0,.56),0 0 50px rgba(255,210,112,.14)}
+#photoCaption{margin-top:15px;font-size:13px;letter-spacing:.04em;color:rgba(255,255,255,.68)} #closePhoto{position:fixed;top:18px;right:18px;width:44px;height:44px;border:1px solid rgba(255,255,255,.14);border-radius:50%;color:#fff;background:rgba(255,255,255,.08);font-size:17px}
